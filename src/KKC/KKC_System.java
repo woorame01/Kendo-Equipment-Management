@@ -1636,12 +1636,14 @@ public class KKC_System {
 					if(answer == 1) { // 수리내역 등록
 						
 						int number;
+						String chackN;
+						
 						String equipmentType, date, detail, result;
 						int partNumber = 0;
 						
-						System.out.println("장비 수리 내역을 등록합니다.");
+						System.out.println("\n장비 수리 내역을 등록합니다.");
 						while (true) {
-							System.out.print("등록할 장비 종류를 입력하세요( 죽도 / 호구 / 취소) >>");
+							System.out.print("등록할 장비 종류를 입력하세요( 죽도 / 호구 / 취소 ) >>");
 							equipmentType = scanner.nextLine();
 							
 							if(equipmentType.equals("죽도") || equipmentType.equals("호구") || equipmentType.equals("취소")) {
@@ -1666,15 +1668,22 @@ public class KKC_System {
 								
 								while (true) {
 								System.out.print("죽도 번호를 입력하세요 >>");
+								
+								chackN = scanner.next();
+								scanner.nextLine();
+								
+								if(chackN.equals("취소")) {
+									break;
+								}
+								
 								try {
-									number = scanner.nextInt();
+									number = Integer.valueOf(chackN);
 									}
-									catch (InputMismatchException e) {
+									catch (NumberFormatException e) {
 										System.out.println("잘못된 입력입니다. 다시 입력하세요.");
-										scanner.nextLine();
 										continue;
 									}
-								scanner.nextLine();
+								
 								if(equipmentManager.findShinai(number) == null) {
 									System.out.println("등록된 장비를 찾을 수 없습니다. 다시 입력하세요.");
 									continue;
@@ -1684,6 +1693,15 @@ public class KKC_System {
 									break;
 								
 								}
+								
+								if(chackN.equals("취소")) {
+									System.out.println("수리 내역 등록을 취소합니다.");
+									System.out.print("Enter to back...");
+									scanner.nextLine();
+									break;
+								}
+								
+								number = Integer.valueOf(chackN);
 								
 								System.out.print("등록일을 작성하세요 >>");
 								date = scanner.nextLine();
@@ -1710,28 +1728,44 @@ public class KKC_System {
 
 								while (true) {
 								System.out.print("호구 번호를 입력하세요(개별 장비라면 0 입력) >>");
-								try {
-									number = scanner.nextInt();
-									}
-									catch (InputMismatchException e) {
-										System.out.println("잘못된 입력입니다. 다시 입력하세요.");
-										scanner.nextLine();
-										continue;
-									}
+
+								chackN = scanner.next();
 								scanner.nextLine();
 								
-								if(number == 0)
+								if(chackN.equals("취소")) {
 									break;
-								
-								else if(equipmentManager.findHogu(number) == null) {
-									System.out.println("등록된 장비를 찾을 수 없습니다. 다시 입력하세요.");
-									continue;
 								}
 								
-								else
-									break;
-								
-								}
+								try {
+									number = Integer.valueOf(chackN);
+									}
+									catch (NumberFormatException e) {
+										System.out.println("잘못된 입력입니다. 다시 입력하세요.");
+										continue;
+									}
+							
+							if(number == 0)
+								break;
+							
+							else if(equipmentManager.findHogu(number) == null) {
+								System.out.println("등록된 장비를 찾을 수 없습니다. 다시 입력하세요.");
+								continue;
+							}
+							
+							else
+								break;
+							
+							}
+							
+							if(chackN.equals("취소")) {
+								System.out.println("수리 내역 등록을 취소합니다.");
+								System.out.print("Enter to back...");
+								scanner.nextLine();
+								break;
+							}
+							
+							number = Integer.valueOf(chackN);
+							
 								
 								while (true) {
 									System.out.print("기록할 부위를 입력하세요(호면 / 호완 / 갑 / 갑상) >>");
