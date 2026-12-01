@@ -564,8 +564,27 @@ public class KKC_System {
 					}
 					
 					System.out.print("등록할 장비 번호를 입력하세요 >>");
-					int number = scanner.nextInt();
+					String checkN = scanner.next();
 					scanner.nextLine();
+					
+					if(checkN.equals("취소")) {
+						System.out.println("이용자 등록을 종료합니다.");
+						System.out.println("Enter to back...");
+						scanner.nextLine();
+						continue;
+					}
+					
+					int number;
+					
+					try {
+						number = Integer.valueOf(checkN);
+					}
+					catch (NumberFormatException e) {
+						System.out.println("잘못된 입력입니다. 다시 입력하세요.");
+						continue;
+					}
+					
+					
 					while (true) {
 					System.out.print("등록할 사용자의 학번을 입력하세요 >>");
 					String studentID = scanner.nextLine();
@@ -599,8 +618,23 @@ public class KKC_System {
 						case "죽도" : {
 							while (true) {
 								System.out.print("변경할 장비 번호를 입력하세요 >>");
-								number = scanner.nextInt();
+								String checkN = scanner.next();
 								scanner.nextLine();
+								
+								if(checkN.equals("취소")) {
+									System.out.println("이용자 등록을 종료합니다.");
+									System.out.println("Enter to back...");
+									scanner.nextLine();
+									continue;
+								}
+								
+								try {
+									number = Integer.valueOf(checkN);
+								}
+								catch (NumberFormatException e) {
+									System.out.println("잘못된 입력입니다. 다시 입력하세요.");
+									continue;
+								}
 								
 							
 								if(equipmentManager.findShinai(number) == null) {
@@ -664,8 +698,23 @@ public class KKC_System {
 						case "호구" : {
 							while (true) {
 								System.out.print("변경할 장비 번호를 입력하세요 >>");
-								number = scanner.nextInt();
+								String checkN = scanner.next();
 								scanner.nextLine();
+								
+								if(checkN.equals("취소")) {
+									System.out.println("이용자 등록을 종료합니다.");
+									System.out.println("Enter to back...");
+									scanner.nextLine();
+									continue;
+								}
+								
+								try {
+									number = Integer.valueOf(checkN);
+								}
+								catch (NumberFormatException e) {
+									System.out.println("잘못된 입력입니다. 다시 입력하세요.");
+									continue;
+								}
 								
 								if(equipmentManager.findHogu(number) == null) {
 									++count;
@@ -808,8 +857,23 @@ public class KKC_System {
 					case "죽도" : {
 						while (true) {
 							System.out.print("변경할 장비 번호를 입력하세요 >>");
-						 	number = scanner.nextInt();
-						 	scanner.nextLine();
+							String checkN = scanner.next();
+							scanner.nextLine();
+							
+							if(checkN.equals("취소")) {
+								System.out.println("장비 상태 변경을 종료합니다.");
+								System.out.println("Enter to back...");
+								scanner.nextLine();
+								continue;
+							}
+							
+							try {
+								number = Integer.valueOf(checkN);
+							}
+							catch (NumberFormatException e) {
+								System.out.println("잘못된 입력입니다. 다시 입력하세요.");
+								continue;
+							}
 						 	
 						 	if(equipmentManager.findShinai(number) == null) {
 								System.out.println("장비를 찾을 수 없습니다. 장비 번호를 확인하세요.");
@@ -863,8 +927,23 @@ public class KKC_System {
 					case "호면" : {
 						while (true) {
 							System.out.print("변경할 장비 번호를 입력하세요 >>");
-						 	number = scanner.nextInt();
-						 	scanner.nextLine();
+							String checkN = scanner.next();
+							scanner.nextLine();
+							
+							if(checkN.equals("취소")) {
+								System.out.println("장비 상태 변경을 종료합니다.");
+								System.out.println("Enter to back...");
+								scanner.nextLine();
+								continue;
+							}
+							
+							try {
+								number = Integer.valueOf(checkN);
+							}
+							catch (NumberFormatException e) {
+								System.out.println("잘못된 입력입니다. 다시 입력하세요.");
+								continue;
+							}
 						 	
 						 	if(equipmentManager.findHomen(number) == null) {
 								System.out.println("장비를 찾을 수 없습니다. 장비 번호를 확인하세요.");
@@ -903,8 +982,23 @@ public class KKC_System {
 					case "호완" : {
 						while (true) {
 							System.out.print("변경할 장비 번호를 입력하세요 >>");
-						 	number = scanner.nextInt();
-						 	scanner.nextLine();
+							String checkN = scanner.next();
+							scanner.nextLine();
+							
+							if(checkN.equals("취소")) {
+								System.out.println("장비 상태 변경을 종료합니다.");
+								System.out.println("Enter to back...");
+								scanner.nextLine();
+								continue;
+							}
+							
+							try {
+								number = Integer.valueOf(checkN);
+							}
+							catch (NumberFormatException e) {
+								System.out.println("잘못된 입력입니다. 다시 입력하세요.");
+								continue;
+							}
 						 	
 						 	if(equipmentManager.findHowan(number) == null) {
 								System.out.println("장비를 찾을 수 없습니다. 장비 번호를 확인하세요.");
@@ -943,8 +1037,23 @@ public class KKC_System {
 					case "갑" : {
 						while (true) {
 							System.out.print("변경할 장비 번호를 입력하세요 >>");
-						 	number = scanner.nextInt();
-						 	scanner.nextLine();
+							String checkN = scanner.next();
+							scanner.nextLine();
+							
+							if(checkN.equals("취소")) {
+								System.out.println("장비 상태 변경을 종료합니다.");
+								System.out.println("Enter to back...");
+								scanner.nextLine();
+								continue;
+							}
+							
+							try {
+								number = Integer.valueOf(checkN);
+							}
+							catch (NumberFormatException e) {
+								System.out.println("잘못된 입력입니다. 다시 입력하세요.");
+								continue;
+							}
 						 	
 						 	if(equipmentManager.findGap(number) == null) {
 								System.out.println("장비를 찾을 수 없습니다. 장비 번호를 확인하세요.");
@@ -983,8 +1092,23 @@ public class KKC_System {
 					case "갑상" : {
 						while (true) {
 							System.out.print("변경할 장비 번호를 입력하세요 >>");
-						 	number = scanner.nextInt();
-						 	scanner.nextLine();
+							String checkN = scanner.next();
+							scanner.nextLine();
+							
+							if(checkN.equals("취소")) {
+								System.out.println("장비 상태 변경을 종료합니다.");
+								System.out.println("Enter to back...");
+								scanner.nextLine();
+								continue;
+							}
+							
+							try {
+								number = Integer.valueOf(checkN);
+							}
+							catch (NumberFormatException e) {
+								System.out.println("잘못된 입력입니다. 다시 입력하세요.");
+								continue;
+							}
 						 	
 						 	if(equipmentManager.findGapsang(number) == null) {
 								System.out.println("장비를 찾을 수 없습니다. 장비 번호를 확인하세요.");
@@ -1039,27 +1163,50 @@ public class KKC_System {
 				else if(answer == 6) { //Find Equipment
 					
 					String EquipmentType;
-					int number;
+					int number = 0;
 					
 					System.out.println("등록된 장비 정보를 찾습니다.");
-					System.out.print("찾을 장비 종류를 입력하세요 (죽도 / 호구 / 호면 / 호완 / 갑 / 갑상) >>");
-					EquipmentType = scanner.nextLine();
+					while(true) {
+						System.out.print("찾을 장비 종류를 입력하세요 (죽도 / 호구 / 호면 / 호완 / 갑 / 갑상) >>");
+						EquipmentType = scanner.nextLine();
+						
+						if(!EquipmentType.equals("죽도") && !EquipmentType.equals("호구") && !EquipmentType.equals("호면") && !EquipmentType.equals("호완") && !EquipmentType.equals("갑")
+								&& !EquipmentType.equals("갑상")) {
+							System.out.println("잘못된 입력입니다. 다시 입력해주세요.");
+							continue;
+						}
+						else break;
+					}
 					
 					switch (EquipmentType) {
 					case "죽도" : {
 						while (true) {
 							System.out.print("찾을 장비 번호를 입력하세요>>");
-							try {
-							number = scanner.nextInt(); }
-							catch (InputMismatchException e) {
-								System.out.println("잘못된 입력입니다. 다시 입력하세요.");
+								
+								String checkN = scanner.next();
 								scanner.nextLine();
-								continue;
+								
+								if(checkN.equals("취소")) {
+									break;
+								}
+								
+								try {
+									number = Integer.valueOf(checkN);
+								}
+								catch (NumberFormatException e) {
+									System.out.println("잘못된 입력입니다. 다시 입력하세요.");
+									continue;
+								}
+								break;
 							}
+						
+						if(number == 0) {
+							System.out.println("장비 검색을 종료합니다.");
+							System.out.println("Enter to back...");
+							scanner.nextLine();
 							break;
-							}
+						}
 							
-						scanner.nextLine();
 						if(equipmentManager.findShinai(number) != null) {
 							equipmentManager.showShinai(number);
 						}
@@ -1076,17 +1223,30 @@ public class KKC_System {
 					case "호구" : {
 						while (true) {
 							System.out.print("찾을 장비 번호를 입력하세요>>");
+
+							String checkN = scanner.next();
+							scanner.nextLine();
+							
+							if(checkN.equals("취소")) {
+								break;
+							}
+							
 							try {
-							number = scanner.nextInt(); }
-							catch (InputMismatchException e) {
+								number = Integer.valueOf(checkN);
+							}
+							catch (NumberFormatException e) {
 								System.out.println("잘못된 입력입니다. 다시 입력하세요.");
-								scanner.nextLine();
 								continue;
 							}
 							break;
-							}
-							
+						}
+					
+					if(number == 0) {
+						System.out.println("장비 검색을 종료합니다.");
+						System.out.println("Enter to back...");
 						scanner.nextLine();
+						break;
+					}
 						if(equipmentManager.findHogu(number) != null) {
 							equipmentManager.showHogu(number);
 						}
@@ -1104,17 +1264,31 @@ public class KKC_System {
 					case "호면" : {
 						while (true) {
 							System.out.print("찾을 장비 번호를 입력하세요>>");
+
+							String checkN = scanner.next();
+							scanner.nextLine();
+							
+							if(checkN.equals("취소")) {
+								break;
+							}
+							
 							try {
-							number = scanner.nextInt(); }
-							catch (InputMismatchException e) {
+								number = Integer.valueOf(checkN);
+							}
+							catch (NumberFormatException e) {
 								System.out.println("잘못된 입력입니다. 다시 입력하세요.");
-								scanner.nextLine();
 								continue;
 							}
 							break;
-							}
-							
+						}
+					
+					if(number == 0) {
+						System.out.println("장비 검색을 종료합니다.");
+						System.out.println("Enter to back...");
 						scanner.nextLine();
+						break;
+					}
+					
 						if(equipmentManager.findHomen(number) != null) {
 							equipmentManager.showHomen(number);
 						}
@@ -1132,17 +1306,31 @@ public class KKC_System {
 					case "호완" : {
 						while (true) {
 							System.out.print("찾을 장비 번호를 입력하세요>>");
+
+							String checkN = scanner.next();
+							scanner.nextLine();
+							
+							if(checkN.equals("취소")) {
+								break;
+							}
+							
 							try {
-							number = scanner.nextInt(); }
-							catch (InputMismatchException e) {
+								number = Integer.valueOf(checkN);
+							}
+							catch (NumberFormatException e) {
 								System.out.println("잘못된 입력입니다. 다시 입력하세요.");
-								scanner.nextLine();
 								continue;
 							}
 							break;
-							}
-							
+						}
+					
+					if(number == 0) {
+						System.out.println("장비 검색을 종료합니다.");
+						System.out.println("Enter to back...");
 						scanner.nextLine();
+						break;
+					}
+					
 						if(equipmentManager.findHowan(number) != null) {
 							equipmentManager.showHowan(number);
 						}
@@ -1161,17 +1349,31 @@ public class KKC_System {
 					case "갑" : {
 						while (true) {
 							System.out.print("찾을 장비 번호를 입력하세요>>");
+
+							String checkN = scanner.next();
+							scanner.nextLine();
+							
+							if(checkN.equals("취소")) {
+								break;
+							}
+							
 							try {
-							number = scanner.nextInt(); }
-							catch (InputMismatchException e) {
+								number = Integer.valueOf(checkN);
+							}
+							catch (NumberFormatException e) {
 								System.out.println("잘못된 입력입니다. 다시 입력하세요.");
-								scanner.nextLine();
 								continue;
 							}
 							break;
-							}
-							
+						}
+					
+					if(number == 0) {
+						System.out.println("장비 검색을 종료합니다.");
+						System.out.println("Enter to back...");
 						scanner.nextLine();
+						break;
+					}
+					
 						if(equipmentManager.findGap(number) != null) {
 							equipmentManager.showGap(number);
 						}
@@ -1190,17 +1392,31 @@ public class KKC_System {
 					case "갑상" : {
 						while (true) {
 							System.out.print("찾을 장비 번호를 입력하세요>>");
+
+							String checkN = scanner.next();
+							scanner.nextLine();
+							
+							if(checkN.equals("취소")) {
+								break;
+							}
+							
 							try {
-							number = scanner.nextInt(); }
-							catch (InputMismatchException e) {
+								number = Integer.valueOf(checkN);
+							}
+							catch (NumberFormatException e) {
 								System.out.println("잘못된 입력입니다. 다시 입력하세요.");
-								scanner.nextLine();
 								continue;
 							}
 							break;
-							}
-							
+						}
+					
+					if(number == 0) {
+						System.out.println("장비 검색을 종료합니다.");
+						System.out.println("Enter to back...");
 						scanner.nextLine();
+						break;
+					}
+					
 						if(equipmentManager.findGapsang(number) != null) {
 							equipmentManager.showGapsang(number);
 						}
@@ -1220,10 +1436,6 @@ public class KKC_System {
 						scanner.nextLine();
 						break;
 					}
-					
-					default :
-						System.out.println("잘못된 입력입니다.");
-					
 					
 					}
 	
